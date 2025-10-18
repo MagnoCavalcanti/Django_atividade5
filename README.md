@@ -41,6 +41,31 @@ venv\Scripts\activate  # Windows
 pip install -r requirements.txt
 ```
 
+Instruções rápidas para rodar o projeto localmente (Windows / PowerShell):
+
+- Copie `.env.example` para `.env` e ajuste os valores (SECRET_KEY, DB_*).
+- Crie e ative um ambiente virtual e instale dependências:
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
+```
+
+- Faça as migrações e crie um superusuário:
+
+```powershell
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+- (Opcional) Popule alguns pedidos via admin ou shell e rode o servidor:
+
+```powershell
+python manage.py runserver
+```
+
+Visite `http://127.0.0.1:8000/clients/` para ver a lista de clientes com contagem de pedidos e total gasto.
+
 ---
 
 ## 🤝 **Dúvidas?**

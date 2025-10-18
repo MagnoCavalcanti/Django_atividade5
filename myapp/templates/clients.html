@@ -7,7 +7,14 @@
     <h1>Lista de Clientes</h1>
     <ul>
       {% for client in clients %}
-      <li>{{ client.name }} - {{ client.email }}</li>
+      <li>
+        <strong>{{ client.name }}</strong> - {{ client.email }}<br>
+        Pedidos: {{ client.order_count }} | Total gasto: R$ {{ client.total_spent|floatformat:2 }}
+        <form method="post" action="{% url 'delete_client' client.pk %}" style="display:inline" onsubmit="return confirm('Tem certeza que deseja deletar (soft) esse cliente?');">
+          {% csrf_token %}
+          <button type="submit">Deletar</button>
+        </form>
+      </li>
       {% endfor %}
     </ul>
   </body>
